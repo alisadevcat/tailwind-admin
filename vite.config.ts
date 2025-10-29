@@ -5,10 +5,16 @@ import svgr from "vite-plugin-svgr";
 // Get repository name from environment variable or use default
 // For GitHub Pages, the base path should be /repository-name/
 const getBasePath = () => {
-  // Check process.env for CI/CD environments (GitHub Actions)
-  if (process.env.GITHUB_PAGES === 'true' && process.env.GITHUB_REPOSITORY) {
-    const repoName = process.env.GITHUB_REPOSITORY.split('/')[1] || 'free-react-tailwind-admin-dashboard-main';
+  // Check if we're in GitHub Actions environment
+  if (process.env.GITHUB_REPOSITORY) {
+    const repoName = process.env.GITHUB_REPOSITORY.split('/')[1];
     return `/${repoName}/`;
+  }
+
+  // Check if building for GitHub Pages (production build in CI)
+  if (process.env.GITHUB_PAGES === 'true' || process.env.NODE_ENV === 'production') {
+    // Default repository name - change this if your repo name is different
+    return '/tailwind-admin/';
   }
 
   // Default to root for local development

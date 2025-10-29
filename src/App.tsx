@@ -22,9 +22,12 @@ import Modals from "./pages/UiElements/Modals";
 import DataTables from "./pages/Tables/DataTables";
 
 export default function App() {
+  // Get base path from import.meta.env.BASE_URL (set by Vite)
+  const basePath = import.meta.env.BASE_URL;
+
   return (
     <>
-      <Router>
+      <Router basename={basePath}>
         <ScrollToTop />
         <Routes>
           {/* Dashboard Layout */}
